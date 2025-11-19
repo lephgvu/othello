@@ -106,6 +106,7 @@ class Board:
         turt.forward(self.square_size * self.n)
         turt.penup()
 
+    # Kiểm tra cú click chuột có nằm trong bàn cờ hay không
     def is_on_board(self, x, y):
         ''' Method: is_on_board
             Parameters: self, x (float), y (float)
@@ -138,6 +139,7 @@ class Board:
                 return True
         return False
 
+    # Chuyển đổi vị trí click chuột thành ô trên bàn cờ
     def convert_coord(self, x, y):
         ''' Method: convert_coord
             Parameters: self, x (float), y (float)
@@ -169,6 +171,7 @@ class Board:
         else:
             self.move = ()
 
+    # Tính toán vị trí tâm để vẽ hình tròn dựa dựa trên toạ độ hàng, cột
     def get_tile_start_pos(self, square):
         ''' Method: get_tile_start_pos
             Parameters: self, square (tuple of integers)
@@ -200,6 +203,7 @@ class Board:
         
         return ((x, y), r)
 
+    # Vẽ quân cờ lên bàn cờ tại vị trí đã tính toán
     def draw_tile(self, square, color):
         ''' Method: draw_tile
             Parameters: self, square (tuple of integers), color (integer)

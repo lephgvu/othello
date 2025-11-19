@@ -8,6 +8,7 @@
 import turtle, random
 from . import score
 from .board import Board
+import copy
 
 
 
@@ -37,6 +38,7 @@ class Othello(Board):
                  inherited from class Board
     '''
 
+    # current_player: 0 là người chơi đi trước (Quân đen), 1 là máy đi (Quân trắng)
     def __init__(self, n = 8):
         '''
             Initilizes the attributes. 
@@ -68,7 +70,7 @@ class Othello(Board):
             self.board[row][col] = color + 1
             self.draw_tile(initial_squares[i], color)
     
-    def make_move(self):
+    def make_move(self, move):
         ''' Method: make_move
             Parameters: self
             Returns: nothing
@@ -78,11 +80,14 @@ class Othello(Board):
                   tiles), and increases the number of tiles of the current 
                   player by 1.
         '''
+        self.move = move
         if self.is_legal_move(self.move):
             self.board[self.move[0]][self.move[1]] = self.current_player + 1
             self.num_tiles[self.current_player] += 1
             self.draw_tile(self.move, self.current_player)
             self.flip_tiles()
+            return True
+        return False
     
     def flip_tiles(self):
         ''' Method: flip_tiles
@@ -110,6 +115,7 @@ class Othello(Board):
                         self.draw_tile((row, col), self.current_player)
                         i += 1
 
+    # Dò theo 8 hướng để xem có thể ăn được quân cờ nào không
     def has_tile_to_flip(self, move, direction):
         ''' Method: has_tile_to_flip
             Parameters: self, move (tuple), direction (tuple)
@@ -169,6 +175,7 @@ class Othello(Board):
                     moves.append(move)
         return moves
 
+    # Kiểm tra nước đi có hợp vệ hay không
     def is_legal_move(self, move):
         ''' Method: is_legal_move
             Parameters: self, move (tuple)
@@ -194,114 +201,118 @@ class Othello(Board):
         if 0 <= row < self.n and 0 <= col < self.n:
             return True
         return False
+    
+    def get_board_matrix(self):
+        """Trả về bản sao ma trận bàn cờ (list of lists) để AI tính toán"""
+        return copy.deepcopy(self.board)
 
-    def run(self):
-        ''' Method: run
-            Parameters: self
-            Returns: nothing
-            Does: Starts the game, sets the user to be the first player,
-                  and then alternate back and forth between the user and 
-                  the computer until the game is over.
-        '''
-        if self.current_player not in (0, 1):
-            print('Error: unknown player. Quit...')
-            return
+    # def run(self):
+    #     ''' Method: run
+    #         Parameters: self
+    #         Returns: nothing
+    #         Does: Starts the game, sets the user to be the first player,
+    #               and then alternate back and forth between the user and 
+    #               the computer until the game is over.
+    #     '''
+    #     if self.current_player not in (0, 1):
+    #         print('Error: unknown player. Quit...')
+    #         return
         
-        self.current_player = 0
-        print('Your turn.')
-        turtle.onscreenclick(self.play)
-        turtle.mainloop()
+    #     self.current_player = 0
+    #     print('Your turn.')
+    #     turtle.onscreenclick(self.play)
+    #     turtle.mainloop()
 
-    def play(self, x, y):
-        ''' Method: play
-            Parameters: self, x (float), y (float)
-            Returns: nothing
-            Does: Plays alternately between the user's turn and the computer's
-                  turn. The user plays the first turn. For the user's turn, 
-                  gets the user's move by their click on the screen, and makes 
-                  the move if it is legal; otherwise, waits indefinitely for a 
-                  legal move to make. For the computer's turn, just makes a 
-                  random legal move. If one of the two players (user/computer)
-                  does not have a legal move, switches to another player's 
-                  turn. When both of them have no more legal moves or the 
-                  board is full, reports the result, saves the user's score 
-                  and ends the game.
+    # def play(self, x, y):
+    #     ''' Method: play
+    #         Parameters: self, x (float), y (float)
+    #         Returns: nothing
+    #         Does: Plays alternately between the user's turn and the computer's
+    #               turn. The user plays the first turn. For the user's turn, 
+    #               gets the user's move by their click on the screen, and makes 
+    #               the move if it is legal; otherwise, waits indefinitely for a 
+    #               legal move to make. For the computer's turn, just makes a 
+    #               random legal move. If one of the two players (user/computer)
+    #               does not have a legal move, switches to another player's 
+    #               turn. When both of them have no more legal moves or the 
+    #               board is full, reports the result, saves the user's score 
+    #               and ends the game.
 
-                  About the input: (x, y) are the coordinates of where 
-                  the user clicks.
-        '''
-        # Play the user's turn
-        if self.has_legal_move():
-            self.get_coord(x, y)
-            if self.is_legal_move(self.move):
-                turtle.onscreenclick(None)
-                self.make_move()
-            else:
-                return
+    #               About the input: (x, y) are the coordinates of where 
+    #               the user clicks.
+    #     '''
+    #     # Play the user's turn
+    #     if self.has_legal_move():
+    #         self.get_coord(x, y)
+    #         if self.is_legal_move(self.move):
+    #             turtle.onscreenclick(None)
+    #             self.make_move()
+    #         else:
+    #             return
 
-        # Play the computer's turn
-        while True:
-            self.current_player = 1
-            if self.has_legal_move():
-                print('Computer\'s turn.')
-                self.make_random_move()
-                self.current_player = 0
-                if self.has_legal_move():  
-                    break
-            else:
-                break
+    #     # Play the computer's turn
+    #     while True:
+    #         self.current_player = 1
+    #         if self.has_legal_move():
+    #             print('Computer\'s turn.')
+    #             self.make_random_move()
+    #             self.current_player = 0
+    #             if self.has_legal_move():  
+    #                 break
+    #         else:
+    #             break
         
-        # Switch back to the user's turn
-        self.current_player = 0
+    #     # Switch back to the user's turn
+    #     self.current_player = 0
 
-        # Check whether the game is over
-        if not self.has_legal_move() or sum(self.num_tiles) == self.n ** 2:
-            turtle.onscreenclick(None)
-            print('-----------')
-            self.report_result()
-            name = input('Enter your name for posterity\n')
-            if not score.update_scores(name, self.num_tiles[0]):
-                print('Your score has not been saved.')
-            print('Thanks for playing Othello!')
-            close = input('Close the game screen? Y/N\n')
-            if close == 'Y':
-                turtle.bye()
-            elif close != 'N':
-                print('Quit in 3s...')
-                turtle.ontimer(turtle.bye, 3000)
-        else:
-            print('Your turn.')
-            turtle.onscreenclick(self.play)
+    #     # Check whether the game is over
+    #     if not self.has_legal_move() or sum(self.num_tiles) == self.n ** 2:
+    #         turtle.onscreenclick(None)
+    #         print('-----------')
+    #         self.report_result()
+    #         name = input('Enter your name for posterity\n')
+    #         if not score.update_scores(name, self.num_tiles[0]):
+    #             print('Your score has not been saved.')
+    #         print('Thanks for playing Othello!')
+    #         close = input('Close the game screen? Y/N\n')
+    #         if close == 'Y':
+    #             turtle.bye()
+    #         elif close != 'N':
+    #             print('Quit in 3s...')
+    #             turtle.ontimer(turtle.bye, 3000)
+    #     else:
+    #         print('Your turn.')
+    #         turtle.onscreenclick(self.play)
         
-    def make_random_move(self):
-        ''' Method: make_random_move
-            Parameters: self
-            Returns: nothing
-            Does: Makes a random legal move on the board.
-        '''
-        moves = self.get_legal_moves()
-        if moves:
-            self.move = random.choice(moves)
-            self.make_move()
+    # def make_random_move(self):
+    #     ''' Method: make_random_move
+    #         Parameters: self
+    #         Returns: nothing
+    #         Does: Makes a random legal move on the board.
+    #     '''
+    #     moves = self.get_legal_moves()
+    #     if moves:
+    #         self.move = random.choice(moves)
+    #         self.make_move()
 
-    def report_result(self):
-        ''' Method: report_result
-            Parameters: self
-            Returns: nothing
-            Does: Announces the winner and reports the final number of
-                  tiles each play has.
-        '''
-        print('GAME OVER!!')
-        if self.num_tiles[0] > self.num_tiles[1]:
-            print('YOU WIN!!',
-                  'You have %d tiles, but the computer only has %d!' 
-                  % (self.num_tiles[0], self.num_tiles[1]))
-        elif self.num_tiles[0] < self.num_tiles[1]:
-            print('YOU LOSE...',
-                  'The computer has %d tiles, but you only have %d :(' 
-                  % (self.num_tiles[1], self.num_tiles[0]))
-        else:
-            print("IT'S A TIE!! There are %d of each!" % self.num_tiles[0])
+    # def report_result(self):
+    #     ''' Method: report_result
+    #         Parameters: self
+    #         Returns: nothing
+    #         Does: Announces the winner and reports the final number of
+    #               tiles each play has.
+    #     '''
+    #     print('GAME OVER!!')
+    #     if self.num_tiles[0] > self.num_tiles[1]:
+    #         print('YOU WIN!!',
+    #               'You have %d tiles, but the computer only has %d!' 
+    #               % (self.num_tiles[0], self.num_tiles[1]))
+    #     elif self.num_tiles[0] < self.num_tiles[1]:
+    #         print('YOU LOSE...',
+    #               'The computer has %d tiles, but you only have %d :(' 
+    #               % (self.num_tiles[1], self.num_tiles[0]))
+    #     else:
+    #         print("IT'S A TIE!! There are %d of each!" % self.num_tiles[0])
     
     def __str__(self):
         ''' 
