@@ -6,7 +6,7 @@ class randomMove(Algorithm):
         super().__init__(role)
 
     def next_move(self, cur_state):
-        legal_moves = self.get_valid_moves(cur_state)
+        legal_moves = cur_state.get_legal_moves()
         if not legal_moves:
             return None
         return random.choice(legal_moves)
