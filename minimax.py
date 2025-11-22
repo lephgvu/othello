@@ -33,7 +33,6 @@ class Minimax(Algorithm):
         best_score = -float('inf')
         best_move = None
         
-        # Alpha-Beta Pruning khởi tạo
         alpha = -float('inf')
         beta = float('inf')
 
@@ -47,7 +46,6 @@ class Minimax(Algorithm):
                 best_score = score
                 best_move = move
             
-            # Cập nhật alpha (giá trị tốt nhất mà MAX tìm được)
             alpha = max(alpha, score)
                 
         return best_move
@@ -80,7 +78,6 @@ class Minimax(Algorithm):
                 eval_score = self.minimax(new_board, depth - 1, True, my_role, alpha, beta)
                 min_eval = min(min_eval, eval_score)
                 
-                # Cắt tỉa Alpha-Beta
                 beta = min(beta, eval_score)
                 if beta <= alpha:
                     break

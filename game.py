@@ -37,17 +37,14 @@ def main():
             move = current_agent.next_move(game)
             
             if move:
-                # print(f"Algorithm chooses: {move}")
                 game.make_move(move)
                 consecutive_passes = 0
             else:
                 print(f"Player {role_name} has no legal moves. PASS.")
                 consecutive_passes += 1
 
-            # Cập nhật giao diện sau mỗi nước đi
             turtle.update()
 
-            # Điều kiện kết thúc game
             if consecutive_passes >= 2:
                 print("Both players have no moves.")
                 game_over = True
@@ -61,13 +58,8 @@ def main():
             if game_over:
                 break
 
-            # Đổi lượt
             game.current_player = 1 - game.current_player
-            
-            # Tạm nghỉ rất ngắn để mắt người kịp thấy (hoặc comment lại nếu muốn chạy nhanh)
-            # time.sleep(0.1) 
 
-        # Tổng kết ván đấu
         black_score = game.num_tiles[0]
         white_score = game.num_tiles[1]
         print(f"Result Game {i+1}: Black {black_score} - White {white_score}")
@@ -81,12 +73,8 @@ def main():
         else:
             print(">>> Draw!")
         
-        # Đợi 1 giây trước khi qua ván mới để người dùng kịp nhìn kết quả
-        # time.sleep(1)
-        
         i += 1
 
-    # SỬA LỖI 1: Đưa kết quả và turtle.done() ra ngoài vòng lặp
     print("\n==================================")
     print(f"FINAL SCORE after 10 games:")
     print(f"Minimax Wins: {miniwin}")
