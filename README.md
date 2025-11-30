@@ -1,32 +1,106 @@
-# Othello Game
+# 🕹️ Othello ML — Machine Learning Agent for Othello
 
-A simple Python-based version of [Othello game](https://en.wikipedia.org/wiki/Reversi) built with the [turtle library](https://docs.python.org/3.7/library/turtle.html).
+Dự án này triển khai một tác nhân chơi cờ Othello sử dụng **Deep Learning (CNN)**.  
+Quy trình gồm 3 bước chính:
 
-![Othello Game](othello.gif)
+1. **Sinh dataset Othello**
+2. **Huấn luyện mô hình CNN**
+3. **Đánh giá mô hình bằng MLAgent đấu với random**
 
-## Instructions
+TensorFlow chỉ hỗ trợ **Python 3.10**, vì vậy toàn bộ dự án phải chạy trong môi trường Python 3.10.
+(Hãy mở dự án từ đúng môi trường Python 3.10 để chạy được Tensorflow!!!)
+---
 
-Start: `python game.py` (python3 is required for playing the game)
+# 1. Chuẩn bị môi trường chạy
 
-The game is played with black-and-white tiles on an 8x8 board. The object of the game is to have more tiles of your color than your computer opponent has of its. 
+Bạn có thể chọn **Miniconda** (khuyến nghị) hoặc **virtualenv**.
 
-- Play begins with 4 tiles in the middle: two white and two black. The user plays the black tile while the computer plays the white tile.
-- Black goes first. That player lays down a tile, which must be in a legal position. Any white tiles in between the new black tile and an existing black tile get flipped.
-- Play continues, with the players taking turns until the whole board is covered or there are no more legal moves.
-- When the board is completely covered in tiles, or there are no more legal moves, then the game is over. Whichever player has more tiles of their color on the board wins. The program will announce the winner and how many tiles they have on the board. Ties can happen, too.
+## Cách 1 — Sử dụng Miniconda
 
+### 1.1. Tạo môi trường Python 3.10
 
-**Legal moves**: for a move to be legal, a tile must be placed such that at least one opposing tile will be flipped.
+```bash
+conda create -n tf310 python=3.10
+```
 
-## File structure
+### 1.2. Kích hoạt môi trường
+```bash
+conda activate tf310
+```
 
-- `board.py`: contains a class that represents the game board.
-- `game.py`: the main entry port for the game.
-- `othello.py`: contains a class that represents the game logic.
-- `othello_test.py` contains unit tests for the game.
-- `score.py`: contains score-related functions for the game.
-- `test_*.txt`: test files for the unit tests.
+## 1.3. Cài đặt các thư viện cần thiết như tensorflow, sklearn, numpy, tqdm,...
 
-## Disclaimer
+## Cách 2 — Sử dụng virtualenv
 
-This is a personal project for *CS5001 Intensive Foundations of Computer Science* and a Git repository was not used originally. For maintaining academic integrity, please do NOT reuse any code in this repository if you are working on your project for a related course.
+### 1.1. Tạo môi trường
+
+```bash
+python -m venv venv
+```
+
+### 1.2. Kích hoạt môi trường
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux/Mac:**
+```bash
+source venv/bin/activate
+```
+
+## 1.3. Cài đặt các thư viện cần thiết như tensorflow, sklearn, numpy, tqdm,...
+
+---
+
+# 2. Cách chạy chương trình
+## 2.1. Sinh dataset 
+
+Tạo file dataset **othello_dataset.npz**: 
+```bash
+python dataset_generator.py
+```
+
+## 2.2. Huấn luyện mô hình CNN
+Huấn luyện để tạo file **cnn_feat_othello.h5**: 
+```bash
+python train_model.py
+```
+
+## 2.3. Đánh giá mô hình
+**MLAgent** chơi 100 trận với **Random agent**:
+```bash
+python evaluate_ml.py
+```
+
+---
+
+# 3. Thoát môi trường
+
+**Với conda:**
+```bash
+conda deactivate
+```
+
+**Với virtualenv:**
+```bash
+deactivate
+```
+
+---
+# Cấu trúc dự án thêm vào liên quan đến mô hình học máy
+
+```
+Othello/
+│
+├── dataset_generator.py      # Tạo dataset
+├── train_model.py            # Huấn luyện CNN
+├── evaluate_ml.py            # Đánh giá mô hình
+│
+├── ml_agent.py               # ML Agent (CNN)
+│
+├── utils_encode.py           # Hàm encode/extract feature
+├── cnn_feat_othello.h5       # Model sau khi train
+└── othello_dataset.npz       # Dataset sau khi sinh
+```
