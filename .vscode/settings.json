@@ -1,0 +1,8 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.pythonProjects": [],
+    
+    "python.terminal.activateEnvironment": true,
+    "python.condaPath": "C:\\Users\\Admin\\miniconda3\\Scripts\\conda.exe"
+}
+
