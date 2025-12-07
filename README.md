@@ -1,137 +1,99 @@
-# 🕹️ Othello ML — Machine Learning Agent for Othello
+# 🕹️ Othello AI Agent — Minimax & Deep Learning (CNN)
 
-Dự án này triển khai một tác nhân chơi cờ Othello sử dụng **Deep Learning (CNN)**.  
-Quy trình gồm 3 bước chính:
+Dự án này xây dựng các tác nhân (Agent) chơi cờ Othello tự động sử dụng hai phương pháp:
+1.  **Classical AI:** Thuật toán **Minimax** kết hợp Alpha-Beta Pruning.
+2.  **Machine Learning AI:** Mạng nơ-ron tích chập (**CNN**) học từ dữ liệu các ván đấu của chuyên gia (Minimax).
 
-1. **Sinh dataset Othello**
-2. **Huấn luyện mô hình CNN**
-3. **Đánh giá mô hình bằng MLAgent đấu với random**
-
-TensorFlow chỉ hỗ trợ **Python 3.10**, vì vậy toàn bộ dự án phải chạy trong môi trường Python 3.10.
-(Hãy mở dự án từ đúng môi trường Python 3.10 để chạy được Tensorflow!!!)
+> ⚠️ **Lưu ý quan trọng:** Dự án sử dụng **TensorFlow**, yêu cầu **Python 3.10**. Vui lòng cài đặt đúng phiên bản Python này để tránh xung đột thư viện.
 
 ---
 
-# 1. Chuẩn bị môi trường chạy
+## 📂 1. Cấu trúc dự án
 
-Bạn có thể chọn **Miniconda** (khuyến nghị) hoặc **virtualenv**.
-
-## Cách 1 — Sử dụng Miniconda
-
-### 1.1. Tạo môi trường Python 3.10
-
-```bash
-conda create -n tf310 python=3.10
-```
-
-### 1.2. Kích hoạt môi trường
-
-```bash
-conda activate tf310
-```
-
-## 1.3. Cài đặt các thư viện cần thiết như tensorflow, sklearn, numpy, tqdm,...
-
-## Cách 2 — Sử dụng virtualenv
-
-### 1.1. Tạo môi trường
-
-```bash
-python -m venv venv
-```
-
-### 1.2. Kích hoạt môi trường
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**Linux/Mac:**
-
-```bash
-source venv/bin/activate
-```
-
-## 1.3. Cài đặt các thư viện cần thiết như tensorflow, sklearn, numpy, tqdm,...
-
----
-
-# 2. Cách chạy chương trình
-
-Nếu muốn tự chạy từ đầu thì sau đây là các bước:
-Vào thư mục CNNAgent
-
-## B1. Sinh dataset
-
-Tạo file dataset **othello_dataset.npz**:
-
-```bash
-python dataset.py
-```
-
-## B2. Huấn luyện mô hình CNN
-
-Huấn luyện để tạo file **cnn_feat_othello.h5**:
-
-```bash
-python train.py
-```
-
-## B3. Đánh giá mô hình hoặc chạy thử
-
-**MLAgent** chơi 100 trận với **Random agent**:
-
-```bash
-python evaluate_ml.py
-```
-
-**MLAgent** chơi 1 trận với **Random agent**:
-
-```bash
-python demo_cnn.py
-```
-
----
-
-# 3. Thoát môi trường
-
-**Với conda:**
-
-```bash
-conda deactivate
-```
-
-**Với virtualenv:**
-
-```bash
-deactivate
-```
-
----
-
-# Cấu trúc dự án thêm vào liên quan đến mô hình học máy và giải thuật minimax
+Để chạy chương trình không bị lỗi, vui lòng giữ nguyên cấu trúc thư mục như sau:
 
 ```
-Othello\
+Othello_Project/
 │
-├── demo_cnn.py             # File chạy demo xem CNN vs Random
-├── game.py                 # File game giữa Minimax vs Random (chạy 100 ván)
-├── solution.py             # Class cha Algorithm
-├── minimax.py              # Thuật toán Minimax
-├── randomMove.py           # Thuật toán Random
-├── evaluate_ml.py          # File đánh giá CNN (tùy chọn)
+├── demo_cnn.py             # Chạy demo trực quan: CNN vs Random
+├── evaluate_ml.py          # Đánh giá hiệu suất: CNN vs Random (100 ván)
+├── game.py                 # Chạy game cổ điển: Minimax vs Random
+├── minimax.py              # Thuật toán Minimax (Expert Agent)
+├── randomMove.py           # Thuật toán Random (đối thủ ngẫu nhiên)
+├── solution.py             # Class cha (Algorithm Base)
 │
-├── CNNAgent/               # Chứa toàn bộ code CNN
+├── CNNAgent/               # [Module] Chứa mã nguồn Deep Learning
 │   ├── __init__.py
-│   ├── agent.py            # Code logic của AI
-│   ├── model.py            # Mạng CNN
-│   ├── train.py            # Code huấn luyện
-│   ├── dataset.py          # Tạo data
-│   ├── utils.py            # Xử lý features
-|   ├── othello_dataset.npz # File dữ liệu train (sinh ra sau khi chạy dataset.py)
-│   └── cnn_feat_othello.h5 # (QUAN TRỌNG) File model sau khi train xong phải nằm ở đây
+│   ├── agent.py            # Logic xử lý nước đi của CNN Agent
+│   ├── model.py            # Kiến trúc mạng CNN
+│   ├── train.py            # Script huấn luyện
+│   ├── dataset.py          # Script sinh dữ liệu
+│   ├── utils.py            # Các hàm tiện ích xử lý bàn cờ
+│   ├── othello_dataset.npz # (Tự sinh ra sau bước tạo data)
+│   └── cnn_feat_othello.h5 # (Tự sinh ra sau khi train xong)
 │
-└── GameUI_Logic/           # Folder logic game và đồ hoạ
+└── GameUI_Logic/           # Thư viện đồ họa và logic game
 ```
+## 2. Cài đặt môi trường
+Bạn cần cài đặt các thư viện cần thiết. Khuyên dùng Miniconda để quản lý môi trường ảo.
+
+Cách 1: Sử dụng Miniconda (Khuyên dùng)
+Bash
+
+# 1. Tạo môi trường Python 3.10
+conda create -n tf310 python=3.10
+
+# 2. Kích hoạt môi trường
+conda activate tf310
+
+# 3. Cài đặt thư viện
+pip install tensorflow scikit-learn numpy tqdm matplotlib
+Cách 2: Sử dụng Virtualenv (Venv)
+Bash
+
+# 1. Tạo môi trường ảo
+python -m venv venv
+
+# 2. Kích hoạt môi trường
+# Windows:
+venv\Scripts\activate
+# Linux/Mac:
+source venv/bin/activate
+
+# 3. Cài đặt thư viện
+pip install tensorflow scikit-learn numpy tqdm matplotlib
+🚀 3. Hướng dẫn chạy chương trình
+Lưu ý: Luôn mở Terminal tại thư mục gốc của dự án (nơi chứa file game.py).
+
+A. Chạy AI Cổ điển (Minimax)
+Để xem Minimax (độ sâu 4) đấu với máy Random:
+
+Bash
+
+python game.py
+B. Chạy AI Học máy (CNN)
+Quy trình gồm 3 bước: Sinh dữ liệu -> Huấn luyện -> Chạy thử.
+
+Bước 1: Sinh dữ liệu (Generate Dataset)
+Cho Minimax tự chơi với Random để tạo dữ liệu học. Lệnh này sẽ tạo file CNNAgent/othello_dataset.npz.
+
+Bash
+
+python -m CNNAgent.dataset
+Bước 2: Huấn luyện mô hình (Train Model)
+Dùng dữ liệu vừa tạo để huấn luyện mạng CNN. Lệnh này sẽ tạo file model CNNAgent/cnn_feat_othello.h5.
+
+Bash
+
+python -m CNNAgent.train
+Bước 3: Chạy Demo & Kiểm thử (Test)
+Cách 1: Xem trực quan (Visual Demo) Xem CNN Agent đấu với Random trên giao diện đồ họa (Turtle).
+
+Bash
+
+python demo_cnn.py
+Cách 2: Đánh giá tỷ lệ thắng (Benchmark) Chạy ngầm 100 ván đấu để xem tỷ lệ thắng/thua.
+
+Bash
+
+python evaluate_ml.py
