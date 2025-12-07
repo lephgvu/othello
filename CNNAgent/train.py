@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.model_selection import train_test_split
-from model_cnn_feat import build_model
+from CNNAgent.model import build_model
 import tensorflow as tf
 
 def train(dataset_path="othello_dataset.npz", model_out="cnn_feat_othello.h5",

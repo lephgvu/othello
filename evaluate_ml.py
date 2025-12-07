@@ -2,7 +2,7 @@ import numpy as np
 from GameUI_Logic import othello as othello_module
 from randomMove import randomMove
 from minimax import Minimax
-from ml_agent import MLAgent
+from CNNAgent.agent import MLAgent
 import random
 import time
 

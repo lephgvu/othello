@@ -2,12 +2,14 @@ import numpy as np
 import random
 import os
 from tqdm import trange
+import sys
 
-# IMPORTANT: adapt import paths to your project structure
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from GameUI_Logic import othello as othello_module
 from minimax import Minimax
 from randomMove import randomMove
-import utils_encode as ue
+import CNNAgent.utils as ue
 
 # Prevent turtle drawing by monkeypatching draw functions (headless)
 try:

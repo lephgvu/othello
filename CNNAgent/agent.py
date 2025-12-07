@@ -1,12 +1,18 @@
 import numpy as np
 from solution import Algorithm
 import tensorflow as tf
-import utils_encode as ue
+import os
+from . import utils as ue
 
 class MLAgent(Algorithm):
-    def __init__(self, role, model_path="cnn_feat_othello.h5"):
+    def __init__(self, role, model_path=None):
         super().__init__(role)
         # load model
+        if model_path is None:
+            base_dir = os.path.dirname(__file__)
+            model_path = os.path.join(base_dir, "cnn_feat_othello.h5")
+            
+        print(f"Loading model from: {model_path}")
         self.model = tf.keras.models.load_model(model_path)
         self._fake_check_legal = self._fake_check_legal
 
