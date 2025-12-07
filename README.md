@@ -1,11 +1,18 @@
 # 🕹️ Othello AI Agent — Minimax & Deep Learning (CNN)
 
 Dự án này xây dựng các tác nhân (Agent) chơi cờ Othello tự động sử dụng hai phương pháp:
+<<<<<<< HEAD
 
 1.  **Classical AI:** Thuật toán **Minimax** kết hợp Alpha-Beta Pruning.
 2.  **Machine Learning AI:** Mạng nơ-ron tích chập (**CNN**) học từ dữ liệu các ván đấu của chuyên gia (Minimax).
 
-> ⚠️ **Lưu ý quan trọng:** Dự án sử dụng **TensorFlow**, yêu cầu **Python 3.10**. Vui lòng cài đặt đúng phiên bản Python này để tránh xung đột thư viện.
+=======
+
+1.  **Classical AI:** Thuật toán **Minimax** kết hợp Alpha-Beta Pruning.
+2.  **Machine Learning AI:** Mạng nơ-ron tích chập (**CNN**) học từ dữ liệu các ván đấu của chuyên gia (Minimax).
+
+> > > > > > > 42ee39ede7ce3d7787f98ded6fb11a5afa0d7172
+> > > > > > > ⚠️ **Lưu ý quan trọng:** Dự án sử dụng **TensorFlow**, yêu cầu **Python 3.10**. Vui lòng cài đặt đúng phiên bản Python này để tránh xung đột thư viện.
 
 ---
 
@@ -104,6 +111,27 @@ python game.py
 
 Quy trình gồm 3 bước: Sinh dữ liệu -> Huấn luyện -> Chạy thử.
 
+<<<<<<< HEAD
+
+### Bước 2: Huấn luyện mô hình (Train Model)
+
+Dùng dữ liệu vừa tạo để huấn luyện mạng CNN. Lệnh này sẽ tạo file model CNNAgent/cnn_feat_othello.h5.
+
+```
+python -m CNNAgent.train
+```
+
+### Bước 3: Chạy Demo & Kiểm thử (Test)
+
+#### Cách 1: Xem trực quan (Visual Demo) Xem CNN Agent đấu với Random trên giao diện đồ họa (Turtle).
+
+```
+python demo_cnn.py
+```
+
+#### Cách 2: Đánh giá tỷ lệ thắng (Benchmark) Chạy ngầm 100 ván đấu để xem tỷ lệ thắng/thua.
+
+=======
 Trong dự án này đã chạy sẵn 2 bước đầu, bạn có thể chạy ngay bước 3 nếu muốn.
 
 ### Bước 1: Sinh dữ liệu (Generate Dataset)
@@ -131,6 +159,8 @@ python demo_cnn.py
 ```
 
 #### Cách 2: Đánh giá tỷ lệ thắng (Benchmark) Chạy ngầm 100 ván đấu để xem tỷ lệ thắng/thua.
+
+> > > > > > > 42ee39ede7ce3d7787f98ded6fb11a5afa0d7172
 
 ```
 python evaluate_ml.py
