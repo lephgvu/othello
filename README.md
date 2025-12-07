@@ -38,62 +38,68 @@ Othello_Project/
 Bạn cần cài đặt các thư viện cần thiết. Khuyên dùng Miniconda để quản lý môi trường ảo.
 
 Cách 1: Sử dụng Miniconda (Khuyên dùng)
-Bash
 
-# 1. Tạo môi trường Python 3.10
+### 1. Tạo môi trường Python 3.10
+```
 conda create -n tf310 python=3.10
-
-# 2. Kích hoạt môi trường
+```
+### 2. Kích hoạt môi trường
+```
 conda activate tf310
-
-# 3. Cài đặt thư viện
+```
+### 3. Cài đặt thư viện
+```
 pip install tensorflow scikit-learn numpy tqdm matplotlib
+```
 Cách 2: Sử dụng Virtualenv (Venv)
-Bash
 
-# 1. Tạo môi trường ảo
+### 1. Tạo môi trường ảo
+```
 python -m venv venv
+```
 
-# 2. Kích hoạt môi trường
-# Windows:
+### 2. Kích hoạt môi trường
+#### Windows:
+```
 venv\Scripts\activate
-# Linux/Mac:
+```
+#### Linux/Mac:
+```
 source venv/bin/activate
-
-# 3. Cài đặt thư viện
+```
+### 3. Cài đặt thư viện
+```
 pip install tensorflow scikit-learn numpy tqdm matplotlib
-🚀 3. Hướng dẫn chạy chương trình
+```
+# 3. Hướng dẫn chạy chương trình
 Lưu ý: Luôn mở Terminal tại thư mục gốc của dự án (nơi chứa file game.py).
 
-A. Chạy AI Cổ điển (Minimax)
+## A. Chạy AI Cổ điển (Minimax)
 Để xem Minimax (độ sâu 4) đấu với máy Random:
-
-Bash
-
+```
 python game.py
-B. Chạy AI Học máy (CNN)
+```
+## B. Chạy AI Học máy (CNN)
 Quy trình gồm 3 bước: Sinh dữ liệu -> Huấn luyện -> Chạy thử.
 
-Bước 1: Sinh dữ liệu (Generate Dataset)
+Trong dự án này đã chạy sẵn 2 bước đầu, bạn có thể chạy ngay bước 3 nếu muốn.
+
+### Bước 1: Sinh dữ liệu (Generate Dataset)
 Cho Minimax tự chơi với Random để tạo dữ liệu học. Lệnh này sẽ tạo file CNNAgent/othello_dataset.npz.
-
-Bash
-
+```
 python -m CNNAgent.dataset
-Bước 2: Huấn luyện mô hình (Train Model)
+```
+### Bước 2: Huấn luyện mô hình (Train Model)
 Dùng dữ liệu vừa tạo để huấn luyện mạng CNN. Lệnh này sẽ tạo file model CNNAgent/cnn_feat_othello.h5.
-
-Bash
-
+```
 python -m CNNAgent.train
-Bước 3: Chạy Demo & Kiểm thử (Test)
-Cách 1: Xem trực quan (Visual Demo) Xem CNN Agent đấu với Random trên giao diện đồ họa (Turtle).
-
-Bash
-
+```
+### Bước 3: Chạy Demo & Kiểm thử (Test)
+#### Cách 1: Xem trực quan (Visual Demo) Xem CNN Agent đấu với Random trên giao diện đồ họa (Turtle).
+```
 python demo_cnn.py
-Cách 2: Đánh giá tỷ lệ thắng (Benchmark) Chạy ngầm 100 ván đấu để xem tỷ lệ thắng/thua.
-
-Bash
-
+```
+#### Cách 2: Đánh giá tỷ lệ thắng (Benchmark) Chạy ngầm 100 ván đấu để xem tỷ lệ thắng/thua.
+```
 python evaluate_ml.py
+```
